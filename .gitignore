@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+events.sqlite3
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db
