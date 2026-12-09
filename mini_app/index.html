@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17131f">
+  <title>Мероприятия Финашки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Мероприятия Финашки">
+        <span class="brand-mark">ф</span>
+        <span class="brand-copy"><b>финашка</b><small>афиша университета</small></span>
+      </a>
+      <button id="profileButton" class="profile" aria-label="Профиль"><span id="userInitial">✦</span></button>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-glow"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> ЖИЗНЬ КИПИТ</div>
+        <h1>Твой универ.<br><em>Твои события.</em></h1>
+        <p>Лови интересное, зови друзей и будь там, где всё происходит.</p>
+      </div>
+      <div class="hero-sticker" aria-hidden="true"><span>✦</span><b>будь<br>в теме</b><small>↗</small></div>
+      <div class="hero-bottom"><span id="eventCount">Загружаем афишу…</span><span class="hero-arrow">↓</span></div>
+      <div class="community-count" id="communityCount">🎓 студенческое сообщество</div>
+    </section>
+
+    <section class="feed" aria-labelledby="feedTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow muted">НЕ СИДИ ДОМА</div><h2 id="feedTitle">Ближайшее</h2></div>
+        <button id="refreshButton" class="refresh" title="Обновить афишу" aria-label="Обновить афишу">↻</button>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Фильтр мероприятий">
+        <button class="filter active" data-filter="all" role="tab" aria-selected="true">Все события</button>
+        <button class="filter" data-filter="mine" role="tab" aria-selected="false">Мои планы <span id="mineCount">0</span></button>
+        <button class="filter" data-filter="past" role="tab" aria-selected="false">Прошедшие <span id="pastCount">0</span></button>
+      </div>
+
+      <div id="events" class="event-list" aria-live="polite">
+        <div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon">✳</div><h3>Пока тихо</h3>
+        <p>Новых событий пока нет. Загляни сюда чуть позже — афиша обновляется.</p>
+      </div>
+      <div id="errorState" class="error-state" hidden></div>
+    </section>
+
+    <footer><span class="footer-star">✳</span> Сделано для своих <span class="footer-name">ФИНАШКА</span></footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+  <section id="eventSheet" class="event-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <button id="closeSheet" class="sheet-close" aria-label="Закрыть">×</button>
+    <div id="sheetImageWrap" class="sheet-image-wrap" hidden><img id="sheetImage" alt="Афиша мероприятия"></div>
+    <div class="sheet-content">
+      <div class="eyebrow muted" id="sheetTag">ВСТРЕЧАЕМСЯ ТАМ</div>
+      <h2 id="sheetTitle"></h2>
+      <div class="sheet-meta"><span class="meta-icon">◷</span><span id="sheetDate"></span></div>
+      <div class="sheet-meta"><span class="meta-icon">⌖</span><span id="sheetLocation"></span></div>
+      <p id="sheetDescription" class="sheet-description"></p>
+      <section id="pastRecap" class="past-recap" hidden>
+        <div class="recap-block"><b>Как прошло</b><p id="sheetRecap"></p></div>
+        <div class="recap-block"><b>Кто выступал</b><p id="sheetSpeakers"></p></div>
+        <div class="recap-block recommendation"><b>Зачем идти на такие события</b><p id="sheetRecommendation"></p></div>
+      </section>
+      <div class="sheet-source" id="sheetSource" hidden></div>
+      <button id="registerButton" class="primary-button">Записаться <span>↗</span></button>
+    </div>
+  </section>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
