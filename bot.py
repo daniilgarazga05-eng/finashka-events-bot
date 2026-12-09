@@ -25,7 +25,7 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
+from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, MenuButtonWebApp, Message, WebAppInfo
 from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).with_name(".env"))
@@ -729,6 +729,13 @@ async def main():
 
     ensure_schema(DB_PATH)
     bot = Bot(BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+    if WEBAPP_URL.startswith("https://"):
+        try:
+            await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(
+                text="Афиша", web_app=WebAppInfo(url=WEBAPP_URL)
+            ))
+        except TelegramAPIError as error:
+            logging.warning("Не удалось обновить кнопку Mini App в меню Telegram: %s", error)
     dp = Dispatcher()
     dp.include_router(router)
     site_app = create_web_app(bot, BOT_TOKEN, DB_PATH)

@@ -49,6 +49,26 @@ docker run --name finashka-bot --env-file .env -p 8080:8080 -v finashka-data:/da
 
 Хостинг должен дать приложению публичный HTTPS-домен и проксировать его на порт `8080`. Этот адрес нужно вписать в `WEBAPP_URL` и указать в BotFather. Не публикуйте `.env` или токен бота.
 
+## Круглосуточный запуск на Oracle Cloud Free Tier
+
+Для работы при выключенном компьютере нужен отдельный сервер. Бесплатные веб-сервисы могут засыпать или терять локальную SQLite-базу; эта конфигурация рассчитана на виртуальную машину Oracle Cloud Always Free с постоянным диском. Доступность бесплатной ёмкости зависит от региона, а Oracle может запросить проверку платёжной карты при регистрации. Выбирай только ресурсы с пометкой **Always Free**.
+
+1. Создай в Oracle Cloud виртуальную машину Ubuntu 24.04 на Always Free shape и включи публичный IPv4. В правилах сети разреши входящие TCP-подключения на `22`, `80` и `443`; для `22` по возможности укажи только свой IP.
+2. Подключись к серверу по SSH и установи Docker: `sudo apt update && sudo apt install -y git docker.io docker-compose-v2 && sudo systemctl enable --now docker`.
+3. Склонируй публичный репозиторий и подготовь конфигурацию:
+
+   ```bash
+   sudo git clone https://github.com/daniilgarazga05-eng/finashka-events-bot.git /opt/finashka-events-bot
+   cd /opt/finashka-events-bot
+   cp .env.example .env
+   mkdir -p data
+   ```
+
+4. Отредактируй `.env`: задай `BOT_TOKEN`, свой `ADMIN_IDS`, публичный домен сервера в `APP_DOMAIN` и тот же адрес с `https://` в `WEBAPP_URL`. Для бесплатного IP можно использовать домен вида `<IP>.sslip.io`, например `203.0.113.10.sslip.io`. Не добавляй `.env` в GitHub.
+5. Если нужно сохранить текущие события, пользователей и записи, перенеси локальный `events.sqlite3` в `/opt/finashka-events-bot/data/events.sqlite3` до запуска контейнеров. Затем выполни `sudo docker compose up -d --build`.
+
+Caddy автоматически запросит TLS-сертификат, а бот при запуске обновит кнопку меню Telegram. SQLite хранится на диске VM в `data/`; контейнеры автоматически поднимаются после перезагрузки. Чтобы проверить запуск: `sudo docker compose logs -f bot caddy`.
+
 ## Команды
 
 - `/start` — начать работу и включить уведомления.

@@ -1,0 +1,4 @@
+{$APP_DOMAIN} {
+    encode gzip zstd
+    reverse_proxy bot:8080
+}

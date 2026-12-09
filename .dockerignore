@@ -4,4 +4,7 @@
 __pycache__/
 *.pyc
 events.sqlite3
+*.sqlite
+*.sqlite3
+data/
 .git/
