@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -30,7 +30,7 @@
       </div>
       <div class="hero-sticker" aria-hidden="true"><span>✦</span><b>будь<br>в теме</b><small>↗</small></div>
       <div class="hero-bottom"><span id="eventCount">Загружаем афишу…</span><span class="hero-arrow">↓</span></div>
-      <div class="community-count" id="communityCount">🎓 студенческое сообщество</div>
+      <div class="community-count" id="communityCount">🎓 Афиша обновляется вручную</div>
     </section>
 
     <section class="feed" aria-labelledby="feedTitle">
@@ -41,7 +41,6 @@
 
       <div class="filters" role="tablist" aria-label="Фильтр мероприятий">
         <button class="filter active" data-filter="all" role="tab" aria-selected="true">Все события</button>
-        <button class="filter" data-filter="mine" role="tab" aria-selected="false">Мои планы <span id="mineCount">0</span></button>
         <button class="filter" data-filter="past" role="tab" aria-selected="false">Прошедшие <span id="pastCount">0</span></button>
       </div>
 
@@ -68,6 +67,7 @@
       <h2 id="sheetTitle"></h2>
       <div class="sheet-meta"><span class="meta-icon">◷</span><span id="sheetDate"></span></div>
       <div class="sheet-meta"><span class="meta-icon">⌖</span><span id="sheetLocation"></span></div>
+      <div class="sheet-meta" id="sheetContactRow" hidden><span class="meta-icon">✉</span><span id="sheetContact"></span></div>
       <p id="sheetDescription" class="sheet-description"></p>
       <section id="pastRecap" class="past-recap" hidden>
         <div class="recap-block"><b>Как прошло</b><p id="sheetRecap"></p></div>
@@ -78,6 +78,6 @@
       <button id="registerButton" class="primary-button">Записаться <span>↗</span></button>
     </div>
   </section>
-  <script src="/assets/app.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
