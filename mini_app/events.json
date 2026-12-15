@@ -113,6 +113,44 @@
       "speakers": "В анонсе не перечислены участники; заявлен формат «Час ректора».",
       "recommendation": "Можно напрямую задать вопрос руководству университета и услышать ответы на темы, важные студентам.",
       "poster_url": "posters/rector_hour.jpg"
+    },
+    {
+      "id": 7,
+      "title": "День открытых дверей юридического факультета",
+      "starts_at": "2026-12-19 00:00",
+      "ends_at": null,
+      "location": "Щербаковская, 38",
+      "description": "День открытых дверей юридического факультета.",
+      "registration_url": null,
+      "registration_label": null,
+      "action_url": null,
+      "action_label": null,
+      "contact_name": null,
+      "contact_url": null,
+      "source_url": null,
+      "recap": "",
+      "speakers": "",
+      "recommendation": "",
+      "poster_url": null
+    },
+    {
+      "id": 8,
+      "title": "FINrise факультета налогов, аудита и бизнес-анализа",
+      "starts_at": "2026-12-19 00:00",
+      "ends_at": null,
+      "location": "Верхняя Масловка, 15",
+      "description": "FINrise факультета налогов, аудита и бизнес-анализа.",
+      "registration_url": null,
+      "registration_label": null,
+      "action_url": null,
+      "action_label": null,
+      "contact_name": null,
+      "contact_url": null,
+      "source_url": null,
+      "recap": "",
+      "speakers": "",
+      "recommendation": "",
+      "poster_url": null
     }
   ]
 }
